@@ -1,1129 +1,374 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dragon Gate Minerals – Premium Quartz & Mica Supplier, India</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Raleway:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --red: #C8102E;
-    --red-dark: #8B0000;
-    --red-light: #e63950;
-    --black: #0a0a0a;
-    --dark: #111111;
-    --dark2: #1a1a1a;
-    --dark3: #222222;
-    --gold: #D4A017;
-    --gold-light: #f0c84a;
-    --white: #ffffff;
-    --off-white: #f5f0eb;
-    --gray: #888888;
-    --light-gray: #cccccc;
-  }
+/* ══════════════════════════════════════════
+   THEME TOKENS
+══════════════════════════════════════════ */
+:root {
+  --red:#C8102E; --red-dark:#8B0000; --red-light:#e63950;
+  --gold:#D4A017; --gold-light:#f0c84a;
+}
 
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+/* DARK */
+[data-theme="dark"] {
+  --bg:#0a0a0a; --bg-alt:#111111;
+  --bg-card:rgba(255,255,255,0.02); --bg-card-h:rgba(200,16,46,0.04);
+  --border:rgba(255,255,255,0.06); --border-h:rgba(200,16,46,0.3);
+  --text:#ffffff; --text-muted:rgba(255,255,255,0.55); --text-faint:rgba(255,255,255,0.3);
+  --text-nav:rgba(255,255,255,0.75); --gray:#888888;
+  --input-bg:rgba(255,255,255,0.03); --input-border:rgba(255,255,255,0.08); --input-color:#ffffff;
+  --select-bg:#1a1a1a; --nav-scrolled:rgba(10,10,10,0.97);
+  --num-ghost:rgba(255,255,255,0.03);
+  --hero-grad:linear-gradient(160deg,#0a0a0a 0%,#111111 40%,#0d0508 100%);
+  --hero-grid-c:rgba(200,16,46,0.04);
+  --about-img:linear-gradient(135deg,#1a0508 0%,#0d0305 40%,#1a1000 100%);
+  --crystal-bg:linear-gradient(135deg,#1a0508,#0d0305);
+  --map-bg:rgba(255,255,255,0.02); --map-sub:rgba(255,255,255,0.3);
+  --scrollbar-track:#111111; --footer-border:rgba(255,255,255,0.05);
+  --why-bg:linear-gradient(160deg,#0d0d0d,#111111);
+  --step-bg:var(--bg-alt);
+  --prod1:linear-gradient(160deg,#1a0508,#0d0305 60%,#050110);
+  --prod2:linear-gradient(160deg,#101a05,#050d02 60%,#0a1505);
+  --prod3:linear-gradient(160deg,#050a1a,#02050d 60%,#010510);
+  --prod4:linear-gradient(160deg,#1a1005,#0d0802 60%,#150a00);
+  --prod5:linear-gradient(160deg,#0f0514,#07020c 60%,#0d0010);
+  --prod6:linear-gradient(160deg,#141405,#0c0c02 60%,#0f0f00);
+  --prod-overlay:rgba(0,0,0,0.92);
+}
 
-  html { scroll-behavior: smooth; }
+/* LIGHT */
+[data-theme="light"] {
+  --bg:#f4f1ec; --bg-alt:#ffffff;
+  --bg-card:rgba(0,0,0,0.025); --bg-card-h:rgba(200,16,46,0.04);
+  --border:rgba(0,0,0,0.08); --border-h:rgba(200,16,46,0.35);
+  --text:#1a1a1a; --text-muted:rgba(0,0,0,0.55); --text-faint:rgba(0,0,0,0.35);
+  --text-nav:rgba(20,20,20,0.75); --gray:#666666;
+  --input-bg:rgba(0,0,0,0.03); --input-border:rgba(0,0,0,0.1); --input-color:#1a1a1a;
+  --select-bg:#ede9e2; --nav-scrolled:rgba(244,241,236,0.97);
+  --num-ghost:rgba(0,0,0,0.04);
+  --hero-grad:linear-gradient(160deg,#ede9e2 0%,#f4f1ec 40%,#fdf5f0 100%);
+  --hero-grid-c:rgba(200,16,46,0.05);
+  --about-img:linear-gradient(135deg,#fce8ec 0%,#fdf0f2 40%,#fdf8e8 100%);
+  --crystal-bg:linear-gradient(135deg,#fce8ec,#fdf8e8);
+  --map-bg:rgba(0,0,0,0.025); --map-sub:rgba(0,0,0,0.35);
+  --scrollbar-track:#e0dcd4; --footer-border:rgba(0,0,0,0.07);
+  --why-bg:linear-gradient(160deg,#ede9e2,#f4f1ec);
+  --step-bg:var(--bg-alt);
+  --prod1:linear-gradient(160deg,#fce4e9,#f5d0d8 60%,#ede8f8);
+  --prod2:linear-gradient(160deg,#e8f5e2,#d5edcc 60%,#e2f0df);
+  --prod3:linear-gradient(160deg,#e2edf8,#ccdaed 60%,#dde5f8);
+  --prod4:linear-gradient(160deg,#f8ece0,#edddcc 60%,#f5e8d5);
+  --prod5:linear-gradient(160deg,#f0e8f8,#e0d0ed 60%,#ede0f8);
+  --prod6:linear-gradient(160deg,#f8f8e0,#ededcc 60%,#f5f5d5);
+  --prod-overlay:rgba(15,5,5,0.88);
+}
 
-  body {
-    background: var(--black);
-    color: var(--white);
-    font-family: 'Raleway', sans-serif;
-    overflow-x: hidden;
-    cursor: default;
-  }
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Raleway',sans-serif;overflow-x:hidden;transition:background .4s,color .4s}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.25}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--scrollbar-track)}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:3px}
 
-  /* ── NOISE TEXTURE OVERLAY ── */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0.35;
-  }
+/* ── THEME TOGGLE ── */
+.theme-toggle{
+  position:relative;width:54px;height:28px;
+  background:var(--bg-card);border:1px solid var(--border-h);
+  border-radius:14px;cursor:pointer;
+  transition:background .3s,border-color .3s;
+  flex-shrink:0;outline:none;
+}
+.theme-toggle:hover{border-color:var(--red)}
+.tt-knob{
+  position:absolute;top:3px;left:3px;
+  width:20px;height:20px;border-radius:50%;
+  background:var(--red);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;line-height:1;
+  box-shadow:0 2px 8px rgba(200,16,46,.4);
+}
+[data-theme="light"] .tt-knob{transform:translateX(26px)}
+.tt-moon,.tt-sun{position:absolute;top:6px;font-size:12px;transition:opacity .3s;line-height:1;pointer-events:none}
+.tt-moon{left:7px} .tt-sun{right:7px}
+[data-theme="dark"]  .tt-moon{opacity:0} [data-theme="dark"]  .tt-sun{opacity:1}
+[data-theme="light"] .tt-moon{opacity:1} [data-theme="light"] .tt-sun{opacity:0}
 
-  /* ── SCROLLBAR ── */
-  ::-webkit-scrollbar { width: 6px; }
-  ::-webkit-scrollbar-track { background: var(--dark); }
-  ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+/* ── TOP BAR ── */
+.topbar{background:var(--red-dark);padding:8px 0;font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.85);position:relative;overflow:hidden}
+.topbar::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.topbar-inner{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;padding:0 40px}
+.topbar a{color:inherit;text-decoration:none}
+.topbar a:hover{color:var(--gold-light)}
+.ti{color:var(--gold);margin-right:5px}
 
-  /* ── TOP BAR ── */
-  .topbar {
-    background: var(--red-dark);
-    padding: 8px 0;
-    text-align: center;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.85);
-    position: relative;
-    overflow: hidden;
-  }
-  .topbar::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  }
-  .topbar-inner {
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    flex-wrap: wrap;
-  }
-  .topbar a { color: inherit; text-decoration: none; }
-  .topbar a:hover { color: var(--gold-light); }
-  .topbar span { color: var(--gold); margin-right: 6px; }
+/* ── NAV ── */
+nav{position:fixed;top:0;width:100%;z-index:1000;transition:all .4s ease}
+nav.scrolled{background:var(--nav-scrolled);backdrop-filter:blur(20px);box-shadow:0 4px 30px rgba(200,16,46,.12);border-bottom:1px solid var(--border-h)}
+.nav-inner{max-width:1300px;margin:0 auto;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.nav-logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.nav-logo-icon{width:46px;height:46px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 0 20px rgba(200,16,46,.4)}
+.nav-logo-text .brand{font-family:'Cinzel',serif;font-size:17px;font-weight:700;color:var(--text);letter-spacing:2px;transition:color .4s}
+.nav-logo-text .sub{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:500}
+.nav-right{display:flex;align-items:center;gap:28px}
+.nav-links{display:flex;gap:30px;list-style:none}
+.nav-links a{text-decoration:none;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--text-nav);transition:color .3s;position:relative;padding-bottom:4px}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--red)!important;color:#fff!important;padding:9px 22px!important;border-radius:2px!important;transition:background .3s!important}
+.nav-cta:hover{background:var(--red-dark)!important}
+.nav-cta::after{display:none!important}
 
-  /* ── NAVBAR ── */
-  nav {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 1000;
-    transition: all 0.4s ease;
-    padding: 0;
-  }
-  nav.scrolled {
-    background: rgba(10,10,10,0.97);
-    backdrop-filter: blur(20px);
-    box-shadow: 0 4px 30px rgba(200,16,46,0.15);
-    border-bottom: 1px solid rgba(200,16,46,0.2);
-  }
-  .nav-inner {
-    max-width: 1300px;
-    margin: 0 auto;
-    padding: 18px 40px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .nav-logo {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    text-decoration: none;
-  }
-  .nav-logo-icon {
-    width: 48px;
-    height: 48px;
-    background: var(--red);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    box-shadow: 0 0 20px rgba(200,16,46,0.5);
-    flex-shrink: 0;
-    overflow: hidden;
-  }
-  .nav-logo-icon img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-  }
-  .nav-logo-text { line-height: 1.1; }
-  .nav-logo-text .brand { font-family: 'Cinzel', serif; font-size: 18px; font-weight: 700; color: var(--white); letter-spacing: 2px; }
-  .nav-logo-text .sub { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); font-weight: 500; }
-  .nav-links { display: flex; gap: 36px; list-style: none; }
-  .nav-links a {
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.75);
-    transition: color 0.3s;
-    position: relative;
-    padding-bottom: 4px;
-  }
-  .nav-links a::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0;
-    width: 0; height: 1px;
-    background: var(--gold);
-    transition: width 0.3s;
-  }
-  .nav-links a:hover { color: var(--white); }
-  .nav-links a:hover::after { width: 100%; }
-  .nav-cta {
-    background: var(--red);
-    color: white !important;
-    padding: 10px 24px !important;
-    border-radius: 2px !important;
-    letter-spacing: 2px;
-    transition: background 0.3s !important;
-  }
-  .nav-cta:hover { background: var(--red-dark) !important; }
-  .nav-cta::after { display: none !important; }
+/* ── HERO ── */
+#hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 50%,rgba(200,16,46,.08) 0%,transparent 60%),radial-gradient(ellipse 50% 80% at 20% 80%,rgba(212,160,23,.05) 0%,transparent 50%),var(--hero-grad);transition:background .4s}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--hero-grid-c) 1px,transparent 1px),linear-gradient(90deg,var(--hero-grid-c) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 100% at 50% 50%,black 0%,transparent 75%)}
+.hero-deco{position:absolute;right:-100px;top:50%;transform:translateY(-50%);width:700px;height:700px;border-radius:50%;border:1px solid rgba(200,16,46,.08);pointer-events:none}
+.hero-deco::before{content:'';position:absolute;inset:60px;border-radius:50%;border:1px solid rgba(212,160,23,.06)}
+.hero-deco::after{content:'';position:absolute;inset:130px;border-radius:50%;background:radial-gradient(circle,rgba(200,16,46,.06) 0%,transparent 70%)}
+.particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.particle{position:absolute;border-radius:50%;animation:float linear infinite;opacity:0}
+@keyframes float{0%{transform:translateY(100vh) rotate(0deg);opacity:0}10%{opacity:.6}90%{opacity:.3}100%{transform:translateY(-100px) rotate(720deg);opacity:0}}
+.hero-content{position:relative;z-index:2;max-width:1300px;margin:0 auto;padding:140px 40px 80px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;width:100%}
+.hero-left{animation:fadeInL 1s ease forwards}
+@keyframes fadeInL{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:24px}
+.hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--gold)}
+.hero-title{font-family:'Cinzel',serif;font-size:clamp(36px,5vw,62px);font-weight:900;line-height:1.05;color:var(--text);margin-bottom:12px;transition:color .4s}
+.hero-title .accent{color:var(--red)}
+.hero-title-sub{font-family:'Cinzel',serif;font-size:clamp(16px,2.2vw,28px);font-weight:400;color:var(--gold);letter-spacing:6px;margin-bottom:28px;display:block}
+.hero-divider{width:80px;height:2px;background:linear-gradient(90deg,var(--red),var(--gold));margin-bottom:28px}
+.hero-desc{font-size:15px;line-height:1.85;color:var(--text-muted);max-width:500px;margin-bottom:40px;font-weight:300;transition:color .4s}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{background:var(--red);color:#fff;padding:13px 34px;font-family:'Raleway',sans-serif;font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:all .3s;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));display:inline-block;position:relative}
+.btn-primary:hover{background:var(--red-dark);transform:translateY(-2px);box-shadow:0 12px 40px rgba(200,16,46,.4)}
+.btn-outline{background:transparent;color:var(--text);padding:13px 34px;font-family:'Raleway',sans-serif;font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;text-decoration:none;border:1px solid var(--border-h);cursor:pointer;transition:all .3s;display:inline-block}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:36px;margin-top:48px;padding-top:40px;border-top:1px solid var(--border);flex-wrap:wrap;transition:border-color .4s}
+.stat-num{font-family:'Cinzel',serif;font-size:24px;font-weight:700;color:var(--red);display:block}
+.stat-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-top:4px}
+.hero-right{display:flex;justify-content:center;align-items:center;animation:fadeInR 1s ease .3s both}
+@keyframes fadeInR{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+.crystal-showcase{position:relative;width:440px;height:440px}
+.crystal-ring{position:absolute;border-radius:50%;border:1px solid;animation:spin linear infinite}
+.crystal-ring:nth-child(1){inset:0;border-color:rgba(200,16,46,.2);animation-duration:20s}
+.crystal-ring:nth-child(2){inset:28px;border-color:rgba(212,160,23,.15);animation-duration:15s;animation-direction:reverse}
+.crystal-ring:nth-child(3){inset:56px;border-color:rgba(200,16,46,.1);animation-duration:25s}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.crystal-center{position:absolute;inset:88px;background:var(--crystal-bg);border-radius:50%;border:1px solid rgba(200,16,46,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 60px rgba(200,16,46,.12),inset 0 0 40px rgba(200,16,46,.04);transition:background .4s}
+.crystal-icon{font-size:56px;margin-bottom:12px;filter:drop-shadow(0 0 20px rgba(212,160,23,.4))}
+.crystal-center-text{font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);text-align:center}
 
-  /* ── HERO ── */
-  #hero {
-    min-height: 100vh;
-    position: relative;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-  }
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(200,16,46,0.08) 0%, transparent 60%),
-      radial-gradient(ellipse 50% 80% at 20% 80%, rgba(212,160,23,0.05) 0%, transparent 50%),
-      linear-gradient(160deg, #0a0a0a 0%, #111111 40%, #0d0508 100%);
-  }
-  /* Crystal grid pattern */
-  .hero-grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(200,16,46,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(200,16,46,0.04) 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: radial-gradient(ellipse 80% 100% at 50% 50%, black 0%, transparent 75%);
-  }
-  .hero-decoration {
-    position: absolute;
-    right: -100px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 700px;
-    height: 700px;
-    border-radius: 50%;
-    border: 1px solid rgba(200,16,46,0.08);
-    pointer-events: none;
-  }
-  .hero-decoration::before {
-    content: '';
-    position: absolute;
-    inset: 60px;
-    border-radius: 50%;
-    border: 1px solid rgba(212,160,23,0.06);
-  }
-  .hero-decoration::after {
-    content: '';
-    position: absolute;
-    inset: 130px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(200,16,46,0.06) 0%, transparent 70%);
-  }
-  /* Floating particles */
-  .particles {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .particle {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    background: var(--gold);
-    border-radius: 50%;
-    animation: float linear infinite;
-    opacity: 0;
-  }
-  @keyframes float {
-    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
-    10% { opacity: 0.6; }
-    90% { opacity: 0.3; }
-    100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
-  }
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 1300px;
-    margin: 0 auto;
-    padding: 140px 40px 80px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
-    align-items: center;
-    width: 100%;
-  }
-  .hero-left { animation: fadeInLeft 1s ease forwards; }
-  @keyframes fadeInLeft {
-    from { opacity: 0; transform: translateX(-40px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
-  .hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 11px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--gold);
-    font-weight: 600;
-    margin-bottom: 24px;
-  }
-  .hero-eyebrow::before {
-    content: '';
-    width: 40px;
-    height: 1px;
-    background: var(--gold);
-  }
-  .hero-title {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(38px, 5vw, 64px);
-    font-weight: 900;
-    line-height: 1.05;
-    color: var(--white);
-    margin-bottom: 12px;
-  }
-  .hero-title .accent { color: var(--red); }
-  .hero-title-sub {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(20px, 2.5vw, 32px);
-    font-weight: 400;
-    color: var(--gold);
-    letter-spacing: 6px;
-    margin-bottom: 28px;
-    display: block;
-  }
-  .hero-divider {
-    width: 80px;
-    height: 2px;
-    background: linear-gradient(90deg, var(--red), var(--gold));
-    margin-bottom: 28px;
-  }
-  .hero-desc {
-    font-size: 16px;
-    line-height: 1.8;
-    color: rgba(255,255,255,0.65);
-    max-width: 500px;
-    margin-bottom: 40px;
-    font-weight: 300;
-  }
-  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
-  .btn-primary {
-    background: var(--red);
-    color: white;
-    padding: 14px 36px;
-    font-family: 'Raleway', sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    text-decoration: none;
-    border: none;
-    cursor: pointer;
-    transition: all 0.3s;
-    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
-    position: relative;
-    overflow: hidden;
-  }
-  .btn-primary::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-  .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(200,16,46,0.4); }
-  .btn-primary:hover::before { opacity: 1; }
-  .btn-outline {
-    background: transparent;
-    color: white;
-    padding: 14px 36px;
-    font-family: 'Raleway', sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    text-decoration: none;
-    border: 1px solid rgba(255,255,255,0.3);
-    cursor: pointer;
-    transition: all 0.3s;
-  }
-  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+/* ── SECTIONS ── */
+section{padding:100px 0}
+.container{max-width:1300px;margin:0 auto;padding:0 40px}
+.section-label{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.section-label::before{content:'';width:30px;height:1px;background:var(--red)}
+.section-title{font-family:'Cinzel',serif;font-size:clamp(26px,3.5vw,46px);font-weight:700;line-height:1.15;margin-bottom:20px;color:var(--text);transition:color .4s}
+.section-desc{font-size:15px;line-height:1.8;color:var(--text-muted);max-width:580px;font-weight:300;transition:color .4s}
 
-  /* Hero stats */
-  .hero-stats {
-    display: flex;
-    gap: 40px;
-    margin-top: 48px;
-    padding-top: 40px;
-    border-top: 1px solid rgba(255,255,255,0.08);
-  }
-  .stat-item { text-align: left; }
-  .stat-num {
-    font-family: 'Cinzel', serif;
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--red);
-    display: block;
-  }
-  .stat-label {
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--gray);
-    margin-top: 4px;
-  }
+/* ── MARQUEE ── */
+.marquee-strip{background:var(--red);padding:14px 0;overflow:hidden;position:relative}
+.marquee-strip::before,.marquee-strip::after{content:'';position:absolute;top:0;bottom:0;width:100px;z-index:2}
+.marquee-strip::before{left:0;background:linear-gradient(90deg,var(--red),transparent)}
+.marquee-strip::after{right:0;background:linear-gradient(-90deg,var(--red),transparent)}
+.marquee-inner{display:flex;animation:marquee 30s linear infinite;white-space:nowrap}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{font-size:12px;font-weight:700;letter-spacing:4px;text-transform:uppercase;padding:0 40px;color:rgba(255,255,255,.9);flex-shrink:0}
+.marquee-item::before{content:'◆';margin-right:40px;color:rgba(255,255,255,.4);font-size:8px}
 
-  /* Hero right — crystal card */
-  .hero-right {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    animation: fadeInRight 1s ease 0.3s both;
-  }
-  @keyframes fadeInRight {
-    from { opacity: 0; transform: translateX(40px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
-  .crystal-showcase {
-    position: relative;
-    width: 460px;
-    height: 460px;
-  }
-  .crystal-ring {
-    position: absolute;
-    border-radius: 50%;
-    border: 1px solid;
-    animation: spin linear infinite;
-  }
-  .crystal-ring:nth-child(1) {
-    inset: 0;
-    border-color: rgba(200,16,46,0.2);
-    animation-duration: 20s;
-  }
-  .crystal-ring:nth-child(2) {
-    inset: 30px;
-    border-color: rgba(212,160,23,0.15);
-    animation-duration: 15s;
-    animation-direction: reverse;
-  }
-  .crystal-ring:nth-child(3) {
-    inset: 60px;
-    border-color: rgba(200,16,46,0.1);
-    animation-duration: 25s;
-  }
-  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-  .crystal-center {
-    position: absolute;
-    inset: 90px;
-    background: linear-gradient(135deg, #1a0508, #0d0305);
-    border-radius: 50%;
-    border: 1px solid rgba(200,16,46,0.3);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    box-shadow:
-      0 0 60px rgba(200,16,46,0.15),
-      inset 0 0 40px rgba(200,16,46,0.05);
-  }
-  .crystal-icon { font-size: 60px; margin-bottom: 12px; filter: drop-shadow(0 0 20px rgba(212,160,23,0.5)); }
-  .crystal-center-text {
-    font-family: 'Cinzel', serif;
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--gold);
-    text-align: center;
-  }
-  /* Orbiting dots */
-  .orbit-dot {
-    position: absolute;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--red);
-    box-shadow: 0 0 10px var(--red);
-  }
+/* ── ABOUT ── */
+#about{background:var(--bg-alt);transition:background .4s}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-img-wrap{position:relative;aspect-ratio:4/5;overflow:hidden}
+.about-img-bg{width:100%;height:100%;background:var(--about-img);display:flex;align-items:center;justify-content:center;font-size:120px;position:relative;transition:background .4s}
+.about-img-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 70%,rgba(200,16,46,.1),transparent 50%),radial-gradient(circle at 70% 30%,rgba(212,160,23,.07),transparent 50%)}
+.about-accent{position:absolute;bottom:-20px;right:-20px;width:120px;height:120px;background:var(--red);z-index:-1}
+.about-accent-2{position:absolute;top:-20px;left:-20px;width:80px;height:80px;border:2px solid var(--gold);z-index:-1}
+.about-badge{position:absolute;bottom:30px;left:-30px;background:var(--bg-alt);border:1px solid var(--border-h);padding:20px 24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.15);transition:background .4s,border-color .4s}
+.about-badge-num{font-family:'Cinzel',serif;font-size:36px;font-weight:700;color:var(--red);display:block}
+.about-badge-text{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gray)}
+.about-features{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.about-feature{display:flex;align-items:flex-start;gap:14px;padding:20px;background:var(--bg-card);border:1px solid var(--border);transition:all .3s}
+.about-feature:hover{border-color:var(--border-h);background:var(--bg-card-h)}
+.about-feature-icon{font-size:22px;margin-top:2px;flex-shrink:0}
+.about-feature-title{font-size:13px;font-weight:700;letter-spacing:1px;margin-bottom:4px;color:var(--text)}
+.about-feature-text{font-size:12px;color:var(--gray);line-height:1.6}
 
-  /* ── SECTION BASE ── */
-  section { padding: 100px 0; }
-  .container { max-width: 1300px; margin: 0 auto; padding: 0 40px; }
-  .section-label {
-    font-size: 11px;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    color: var(--red);
-    font-weight: 600;
-    margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .section-label::before { content: ''; width: 30px; height: 1px; background: var(--red); }
-  .section-title {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(28px, 3.5vw, 48px);
-    font-weight: 700;
-    line-height: 1.15;
-    margin-bottom: 20px;
-  }
-  .section-desc {
-    font-size: 16px;
-    line-height: 1.8;
-    color: rgba(255,255,255,0.55);
-    max-width: 580px;
-    font-weight: 300;
-  }
+/* ── PRODUCTS ── */
+#products{background:var(--bg);transition:background .4s}
+.products-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;flex-wrap:wrap;gap:30px}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.product-card{position:relative;aspect-ratio:3/4;overflow:hidden;cursor:pointer}
+.pc-bg{position:absolute;inset:0;transition:transform .6s ease}
+.product-card:hover .pc-bg{transform:scale(1.08)}
+.product-card:nth-child(1) .pc-bg{background:var(--prod1)}
+.product-card:nth-child(2) .pc-bg{background:var(--prod2)}
+.product-card:nth-child(3) .pc-bg{background:var(--prod3)}
+.product-card:nth-child(4) .pc-bg{background:var(--prod4)}
+.product-card:nth-child(5) .pc-bg{background:var(--prod5)}
+.product-card:nth-child(6) .pc-bg{background:var(--prod6)}
+.pc-glow{position:absolute;inset:0;opacity:0;transition:opacity .4s}
+.product-card:hover .pc-glow{opacity:1}
+.product-card:nth-child(odd) .pc-glow{background:radial-gradient(circle at 50% 50%,rgba(200,16,46,.15),transparent 70%)}
+.product-card:nth-child(even) .pc-glow{background:radial-gradient(circle at 50% 50%,rgba(212,160,23,.12),transparent 70%)}
+.pc-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);font-size:64px;filter:drop-shadow(0 0 30px rgba(212,160,23,.3));transition:transform .4s}
+.product-card:hover .pc-icon{transform:translate(-50%,-65%)}
+.pc-content{position:absolute;bottom:0;left:0;right:0;padding:32px 28px 28px;background:linear-gradient(transparent,var(--prod-overlay));transform:translateY(30px);transition:transform .4s,background .4s}
+.product-card:hover .pc-content{transform:translateY(0)}
+.pc-tag{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.pc-name{font-family:'Cinzel',serif;font-size:17px;font-weight:700;margin-bottom:8px;color:#fff}
+.pc-desc{font-size:12px;color:rgba(255,255,255,.75);line-height:1.6;opacity:0;transition:opacity .4s .1s}
+.product-card:hover .pc-desc{opacity:1}
+.pc-border{position:absolute;inset:0;border:1px solid var(--border);pointer-events:none;transition:border-color .3s}
+.product-card:hover .pc-border{border-color:var(--border-h)}
+.product-card.featured{grid-column:span 2;aspect-ratio:2/1}
+.product-card.featured .pc-icon{font-size:88px}
 
-  /* ── MARQUEE STRIP ── */
-  .marquee-strip {
-    background: var(--red);
-    padding: 14px 0;
-    overflow: hidden;
-    position: relative;
-  }
-  .marquee-strip::before, .marquee-strip::after {
-    content: '';
-    position: absolute;
-    top: 0; bottom: 0;
-    width: 100px;
-    z-index: 2;
-  }
-  .marquee-strip::before { left: 0; background: linear-gradient(90deg, var(--red), transparent); }
-  .marquee-strip::after { right: 0; background: linear-gradient(-90deg, var(--red), transparent); }
-  .marquee-inner {
-    display: flex;
-    animation: marquee 30s linear infinite;
-    white-space: nowrap;
-  }
-  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-  .marquee-item {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    padding: 0 40px;
-    color: rgba(255,255,255,0.9);
-    flex-shrink: 0;
-  }
-  .marquee-item::before { content: '◆'; margin-right: 40px; color: rgba(255,255,255,0.4); font-size: 8px; }
+/* ── WHY ── */
+#why{background:var(--why-bg);position:relative;overflow:hidden;transition:background .4s}
+#why::before{content:'';position:absolute;top:-200px;left:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(200,16,46,.04),transparent 60%);pointer-events:none}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:60px}
+.why-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.why-card{padding:32px 28px;background:var(--bg-card);border:1px solid var(--border);position:relative;overflow:hidden;transition:all .4s}
+.why-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--red);transition:height .4s}
+.why-card:hover{border-color:var(--border-h);transform:translateY(-4px)}
+.why-card:hover::before{height:100%}
+.why-card-icon{font-size:34px;margin-bottom:16px}
+.why-card-num{position:absolute;top:20px;right:20px;font-family:'Cinzel',serif;font-size:48px;font-weight:900;color:var(--num-ghost);line-height:1}
+.why-card-title{font-family:'Cinzel',serif;font-size:14px;font-weight:700;margin-bottom:10px;letter-spacing:1px;color:var(--text)}
+.why-card-text{font-size:13px;color:var(--gray);line-height:1.7}
+.why-numbers{display:flex;flex-direction:column;gap:28px}
+.why-num-item{display:flex;align-items:center;gap:24px;padding:26px 30px;background:var(--bg-card);border-left:3px solid var(--red);transition:all .3s}
+.why-num-item:hover{background:var(--bg-card-h);transform:translateX(8px)}
+.why-num{font-family:'Cinzel',serif;font-size:44px;font-weight:900;color:var(--red);line-height:1;flex-shrink:0}
+.why-num-label{font-size:13px;color:var(--text-muted);line-height:1.6;transition:color .4s}
+.why-num-label strong{display:block;font-size:15px;color:var(--text);margin-bottom:4px;font-weight:600}
 
-  /* ── ABOUT ── */
-  #about { background: var(--dark); }
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-  }
-  .about-visual {
-    position: relative;
-  }
-  .about-img-wrap {
-    position: relative;
-    aspect-ratio: 4/5;
-    overflow: hidden;
-  }
-  .about-img-bg {
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, #1a0508 0%, #0d0305 40%, #1a1000 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 120px;
-    position: relative;
-  }
-  .about-img-bg::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(circle at 30% 70%, rgba(200,16,46,0.15), transparent 50%),
-      radial-gradient(circle at 70% 30%, rgba(212,160,23,0.1), transparent 50%);
-  }
-  /* Red accent box */
-  .about-accent {
-    position: absolute;
-    bottom: -20px;
-    right: -20px;
-    width: 120px;
-    height: 120px;
-    background: var(--red);
-    z-index: -1;
-  }
-  .about-accent-2 {
-    position: absolute;
-    top: -20px;
-    left: -20px;
-    width: 80px;
-    height: 80px;
-    border: 2px solid var(--gold);
-    z-index: -1;
-  }
-  .about-badge {
-    position: absolute;
-    bottom: 30px;
-    left: -30px;
-    background: var(--dark2);
-    border: 1px solid rgba(200,16,46,0.3);
-    padding: 20px 24px;
-    text-align: center;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-  }
-  .about-badge-num {
-    font-family: 'Cinzel', serif;
-    font-size: 36px;
-    font-weight: 700;
-    color: var(--red);
-    display: block;
-  }
-  .about-badge-text { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); }
-  .about-text { }
-  .about-features { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .about-feature {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    padding: 20px;
-    background: rgba(255,255,255,0.02);
-    border: 1px solid rgba(255,255,255,0.05);
-    transition: all 0.3s;
-  }
-  .about-feature:hover { border-color: rgba(200,16,46,0.3); background: rgba(200,16,46,0.03); }
-  .about-feature-icon { font-size: 22px; margin-top: 2px; flex-shrink: 0; }
-  .about-feature-title { font-size: 13px; font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; }
-  .about-feature-text { font-size: 12px; color: var(--gray); line-height: 1.6; }
+/* ── PROCESS ── */
+#process{background:var(--bg-alt);transition:background .4s}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:60px;position:relative}
+.process-steps::before{content:'';position:absolute;top:56px;left:12.5%;right:12.5%;height:1px;background:linear-gradient(90deg,transparent,rgba(200,16,46,.4),transparent)}
+.process-step{padding:0 30px;text-align:center;position:relative}
+.step-num{width:54px;height:54px;border-radius:50%;background:var(--bg-alt);border:2px solid var(--red);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:17px;font-weight:700;color:var(--red);margin:0 auto 24px;position:relative;z-index:1;transition:all .3s}
+.process-step:hover .step-num{background:var(--red);color:white;box-shadow:0 0 30px rgba(200,16,46,.5)}
+.step-icon{font-size:30px;margin-bottom:16px}
+.step-title{font-family:'Cinzel',serif;font-size:14px;font-weight:700;margin-bottom:10px;color:var(--text)}
+.step-text{font-size:12px;color:var(--gray);line-height:1.7}
 
-  /* ── PRODUCTS ── */
-  #products { background: var(--black); }
-  .products-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 60px;
-    flex-wrap: wrap;
-    gap: 30px;
-  }
-  .products-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-  }
-  .product-card {
-    position: relative;
-    aspect-ratio: 3/4;
-    overflow: hidden;
-    cursor: pointer;
-    group: true;
-  }
-  .product-card-bg {
-    position: absolute;
-    inset: 0;
-    transition: transform 0.6s ease;
-  }
-  .product-card:hover .product-card-bg { transform: scale(1.08); }
-  /* Different BGs per card */
-  .product-card:nth-child(1) .product-card-bg {
-    background: linear-gradient(160deg, #1a0508, #0d0305 60%, #050110);
-  }
-  .product-card:nth-child(2) .product-card-bg {
-    background: linear-gradient(160deg, #101a05, #050d02 60%, #0a1505);
-  }
-  .product-card:nth-child(3) .product-card-bg {
-    background: linear-gradient(160deg, #050a1a, #02050d 60%, #010510);
-  }
-  .product-card:nth-child(4) .product-card-bg {
-    background: linear-gradient(160deg, #1a1005, #0d0802 60%, #150a00);
-  }
-  .product-card:nth-child(5) .product-card-bg {
-    background: linear-gradient(160deg, #0f0514, #07020c 60%, #0d0010);
-  }
-  .product-card:nth-child(6) .product-card-bg {
-    background: linear-gradient(160deg, #141405, #0c0c02 60%, #0f0f00);
-  }
-  .product-card-glow {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    transition: opacity 0.4s;
-  }
-  .product-card:hover .product-card-glow { opacity: 1; }
-  .product-card:nth-child(odd) .product-card-glow { background: radial-gradient(circle at 50% 50%, rgba(200,16,46,0.15), transparent 70%); }
-  .product-card:nth-child(even) .product-card-glow { background: radial-gradient(circle at 50% 50%, rgba(212,160,23,0.12), transparent 70%); }
+/* ── INDUSTRIES ── */
+#industries{background:var(--bg);transition:background .4s}
+.industries-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:60px}
+.industry-card{padding:34px 22px;background:var(--bg-card);border:1px solid var(--border);text-align:center;transition:all .4s;position:relative;overflow:hidden}
+.industry-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--gold));transform:scaleX(0);transition:transform .4s}
+.industry-card:hover{border-color:var(--border-h);transform:translateY(-6px)}
+.industry-card:hover::after{transform:scaleX(1)}
+.industry-icon{font-size:38px;margin-bottom:16px}
+.industry-name{font-family:'Cinzel',serif;font-size:13px;font-weight:700;letter-spacing:1px;margin-bottom:8px;color:var(--text)}
+.industry-desc{font-size:12px;color:var(--gray);line-height:1.6}
 
-  .product-card-icon {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -60%);
-    font-size: 64px;
-    filter: drop-shadow(0 0 30px rgba(212,160,23,0.3));
-    transition: transform 0.4s;
-  }
-  .product-card:hover .product-card-icon { transform: translate(-50%, -65%); }
-  .product-card-content {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    padding: 32px 28px 28px;
-    background: linear-gradient(transparent, rgba(0,0,0,0.95));
-    transform: translateY(30px);
-    transition: transform 0.4s;
-  }
-  .product-card:hover .product-card-content { transform: translateY(0); }
-  .product-tag {
-    font-size: 9px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 8px;
-  }
-  .product-name {
-    font-family: 'Cinzel', serif;
-    font-size: 18px;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-  .product-desc {
-    font-size: 12px;
-    color: rgba(255,255,255,0.6);
-    line-height: 1.6;
-    opacity: 0;
-    transition: opacity 0.4s 0.1s;
-  }
-  .product-card:hover .product-desc { opacity: 1; }
-  .product-card-border {
-    position: absolute;
-    inset: 0;
-    border: 1px solid rgba(255,255,255,0.03);
-    pointer-events: none;
-    transition: border-color 0.3s;
-  }
-  .product-card:hover .product-card-border { border-color: rgba(200,16,46,0.3); }
+/* ── QUALITY BANNER ── */
+.quality-banner{background:linear-gradient(135deg,var(--red-dark),var(--red));padding:80px 0;position:relative;overflow:hidden}
+.quality-banner::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.quality-inner{max-width:1300px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center}
+.quality-title{font-family:'Cinzel',serif;font-size:clamp(22px,3vw,38px);font-weight:700;margin-bottom:12px;color:#fff}
+.quality-text{font-size:15px;opacity:.85;line-height:1.7;max-width:600px;color:#fff}
+.quality-certs{display:flex;flex-direction:column;gap:12px}
+.cert-badge{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.12);padding:12px 20px;border-radius:2px;font-size:12px;font-weight:700;letter-spacing:2px;white-space:nowrap;color:#fff}
 
-  /* Featured card (larger) */
-  .product-card.featured {
-    grid-column: span 2;
-    aspect-ratio: 2/1;
-  }
-  .product-card.featured .product-card-icon { font-size: 90px; }
+/* ── CONTACT ── */
+#contact{background:var(--bg-alt);transition:background .4s}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;margin-top:60px}
+.contact-item{display:flex;gap:20px;margin-bottom:36px;align-items:flex-start}
+.contact-icon-wrap{width:48px;height:48px;background:rgba(200,16,46,.1);border:1px solid rgba(200,16,46,.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;transition:all .3s}
+.contact-item:hover .contact-icon-wrap{background:var(--red);border-color:var(--red)}
+.contact-item-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gray);margin-bottom:6px}
+.contact-item-value{font-size:15px;color:var(--text);font-weight:500}
+.contact-item-value a{color:inherit;text-decoration:none;transition:color .3s}
+.contact-item-value a:hover{color:var(--red)}
+.map-ph{background:var(--map-bg);border:1px solid var(--border);padding:40px;text-align:center;margin-top:10px;transition:background .4s}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gray);margin-bottom:8px}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:var(--input-bg);border:1px solid var(--input-border);color:var(--input-color);padding:13px 15px;font-family:'Raleway',sans-serif;font-size:14px;outline:none;transition:border-color .3s,background .4s,color .4s}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--gray)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--red)}
+.form-group select{appearance:none;cursor:pointer}
+.form-group select option{background:var(--select-bg);color:var(--input-color)}
+.form-group textarea{resize:vertical;min-height:120px}
 
-  /* ── WHY CHOOSE US ── */
-  #why { background: linear-gradient(160deg, #0d0d0d, #111111); position: relative; overflow: hidden; }
-  #why::before {
-    content: '';
-    position: absolute;
-    top: -200px; left: -200px;
-    width: 600px; height: 600px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(200,16,46,0.04), transparent 60%);
-    pointer-events: none;
-  }
-  .why-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-    margin-top: 60px;
-  }
-  .why-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .why-card {
-    padding: 32px 28px;
-    background: rgba(255,255,255,0.02);
-    border: 1px solid rgba(255,255,255,0.05);
-    position: relative;
-    overflow: hidden;
-    transition: all 0.4s;
-  }
-  .why-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 3px; height: 0;
-    background: var(--red);
-    transition: height 0.4s;
-  }
-  .why-card:hover { border-color: rgba(200,16,46,0.2); transform: translateY(-4px); }
-  .why-card:hover::before { height: 100%; }
-  .why-card-icon { font-size: 36px; margin-bottom: 16px; }
-  .why-card-num {
-    position: absolute;
-    top: 20px; right: 20px;
-    font-family: 'Cinzel', serif;
-    font-size: 48px;
-    font-weight: 900;
-    color: rgba(255,255,255,0.03);
-    line-height: 1;
-  }
-  .why-card-title { font-family: 'Cinzel', serif; font-size: 14px; font-weight: 700; margin-bottom: 10px; letter-spacing: 1px; }
-  .why-card-text { font-size: 13px; color: var(--gray); line-height: 1.7; }
-  .why-visual {
-    position: relative;
-  }
-  .why-numbers {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-  }
-  .why-num-item {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    padding: 28px 32px;
-    background: rgba(255,255,255,0.02);
-    border-left: 3px solid var(--red);
-    transition: all 0.3s;
-  }
-  .why-num-item:hover { background: rgba(200,16,46,0.05); transform: translateX(8px); }
-  .why-num { font-family: 'Cinzel', serif; font-size: 48px; font-weight: 900; color: var(--red); line-height: 1; flex-shrink: 0; }
-  .why-num-label { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.6; }
-  .why-num-label strong { display: block; font-size: 16px; color: white; margin-bottom: 4px; font-weight: 600; }
+/* ── FOOTER ── */
+footer{background:var(--bg);border-top:1px solid var(--footer-border);transition:background .4s}
+.footer-main{max-width:1300px;margin:0 auto;padding:70px 40px 50px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:60px}
+.footer-brand-logo{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.footer-brand-icon{width:44px;height:44px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+.footer-brand-name{font-family:'Cinzel',serif;font-size:16px;font-weight:700;letter-spacing:2px;color:var(--text)}
+.footer-brand-sub{font-size:9px;letter-spacing:4px;color:var(--gold);text-transform:uppercase}
+.footer-tagline{font-size:13px;color:var(--gray);line-height:1.7;margin-bottom:28px}
+.footer-socials{display:flex;gap:12px}
+.social-btn{width:36px;height:36px;background:var(--bg-card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--gray);transition:all .3s;cursor:pointer}
+.social-btn:hover{background:var(--red);border-color:var(--red);color:white}
+.footer-col-title{font-family:'Cinzel',serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;color:var(--text);position:relative;padding-bottom:12px}
+.footer-col-title::after{content:'';position:absolute;bottom:0;left:0;width:24px;height:1px;background:var(--red)}
+.footer-links{list-style:none}
+.footer-links li{margin-bottom:10px}
+.footer-links a{font-size:13px;color:var(--gray);text-decoration:none;transition:color .3s;display:flex;align-items:center;gap:8px}
+.footer-links a::before{content:'›';color:var(--red);font-size:16px}
+.footer-links a:hover{color:var(--text)}
+.footer-bottom{border-top:1px solid var(--footer-border);padding:24px 40px;max-width:1300px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-copy{font-size:12px;color:var(--gray)}
+.footer-copy span{color:var(--red)}
+.footer-badge{font-size:11px;letter-spacing:2px;color:var(--gray);text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.footer-badge::before{content:'';width:6px;height:6px;background:var(--red);border-radius:50%;animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 
-  /* ── PROCESS ── */
-  #process { background: var(--dark); }
-  .process-steps {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0;
-    margin-top: 60px;
-    position: relative;
-  }
-  .process-steps::before {
-    content: '';
-    position: absolute;
-    top: 60px;
-    left: 12.5%;
-    right: 12.5%;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(200,16,46,0.4), transparent);
-  }
-  .process-step {
-    padding: 0 30px;
-    text-align: center;
-    position: relative;
-  }
-  .step-num {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: var(--dark);
-    border: 2px solid var(--red);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Cinzel', serif;
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--red);
-    margin: 0 auto 24px;
-    position: relative;
-    z-index: 1;
-    transition: all 0.3s;
-  }
-  .process-step:hover .step-num {
-    background: var(--red);
-    color: white;
-    box-shadow: 0 0 30px rgba(200,16,46,0.5);
-  }
-  .step-icon { font-size: 32px; margin-bottom: 16px; }
-  .step-title { font-family: 'Cinzel', serif; font-size: 14px; font-weight: 700; margin-bottom: 10px; }
-  .step-text { font-size: 12px; color: var(--gray); line-height: 1.7; }
+/* ── BACK TO TOP ── */
+.back-top{position:fixed;bottom:88px;right:32px;width:44px;height:44px;background:var(--red);color:white;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;z-index:100;opacity:0;transform:translateY(20px);transition:all .3s;border:none;clip-path:polygon(0 12px,12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+.back-top.visible{opacity:1;transform:translateY(0)}
+.back-top:hover{background:var(--red-dark);transform:translateY(-4px)}
 
-  /* ── INDUSTRIES ── */
-  #industries { background: var(--black); }
-  .industries-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-    margin-top: 60px;
-  }
-  .industry-card {
-    padding: 36px 24px;
-    background: rgba(255,255,255,0.02);
-    border: 1px solid rgba(255,255,255,0.05);
-    text-align: center;
-    transition: all 0.4s;
-    position: relative;
-    overflow: hidden;
-  }
-  .industry-card::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--red), var(--gold));
-    transform: scaleX(0);
-    transition: transform 0.4s;
-  }
-  .industry-card:hover { border-color: rgba(200,16,46,0.2); transform: translateY(-6px); }
-  .industry-card:hover::after { transform: scaleX(1); }
-  .industry-icon { font-size: 40px; margin-bottom: 16px; }
-  .industry-name { font-family: 'Cinzel', serif; font-size: 13px; font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
-  .industry-desc { font-size: 12px; color: var(--gray); line-height: 1.6; }
+/* Mobile FAB toggle */
+.theme-fab{position:fixed;bottom:32px;right:32px;z-index:200;display:none}
 
-  /* ── QUALITY BANNER ── */
-  .quality-banner {
-    background: linear-gradient(135deg, var(--red-dark), var(--red));
-    padding: 80px 0;
-    position: relative;
-    overflow: hidden;
-  }
-  .quality-banner::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  }
-  .quality-inner {
-    max-width: 1300px;
-    margin: 0 auto;
-    padding: 0 40px;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 60px;
-    align-items: center;
-  }
-  .quality-title {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(24px, 3vw, 40px);
-    font-weight: 700;
-    margin-bottom: 12px;
-  }
-  .quality-text { font-size: 15px; opacity: 0.85; line-height: 1.7; max-width: 600px; }
-  .quality-certs {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .cert-badge {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: rgba(255,255,255,0.1);
-    padding: 12px 20px;
-    border-radius: 2px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    white-space: nowrap;
-  }
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
 
-  /* ── CONTACT ── */
-  #contact { background: var(--dark); }
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 80px;
-    margin-top: 60px;
-  }
-  .contact-info { }
-  .contact-item {
-    display: flex;
-    gap: 20px;
-    margin-bottom: 36px;
-    align-items: flex-start;
-  }
-  .contact-icon-wrap {
-    width: 48px;
-    height: 48px;
-    background: rgba(200,16,46,0.1);
-    border: 1px solid rgba(200,16,46,0.2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    flex-shrink: 0;
-    transition: all 0.3s;
-  }
-  .contact-item:hover .contact-icon-wrap { background: var(--red); border-color: var(--red); }
-  .contact-item-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gray); margin-bottom: 6px; }
-  .contact-item-value { font-size: 15px; color: var(--white); font-weight: 500; }
-  .contact-item-value a { color: inherit; text-decoration: none; transition: color 0.3s; }
-  .contact-item-value a:hover { color: var(--red); }
-
-  /* Contact form */
-  .contact-form { }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
-  .form-group { margin-bottom: 20px; }
-  .form-group label { display: block; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gray); margin-bottom: 8px; }
-  .form-group input,
-  .form-group select,
-  .form-group textarea {
-    width: 100%;
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.08);
-    color: white;
-    padding: 14px 16px;
-    font-family: 'Raleway', sans-serif;
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.3s;
-  }
-  .form-group input:focus,
-  .form-group select:focus,
-  .form-group textarea:focus { border-color: var(--red); }
-  .form-group select { appearance: none; cursor: pointer; }
-  .form-group select option { background: var(--dark2); }
-  .form-group textarea { resize: vertical; min-height: 120px; }
-
-  /* ── FOOTER ── */
-  footer {
-    background: var(--black);
-    border-top: 1px solid rgba(255,255,255,0.05);
-  }
-  .footer-main {
-    max-width: 1300px;
-    margin: 0 auto;
-    padding: 70px 40px 50px;
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
-    gap: 60px;
-  }
-  .footer-brand-logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-  }
-  .footer-brand-icon {
-    width: 44px;
-    height: 44px;
-    background: var(--red);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-  }
-  .footer-brand-name { font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; letter-spacing: 2px; }
-  .footer-brand-sub { font-size: 9px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; }
-  .footer-tagline { font-size: 13px; color: var(--gray); line-height: 1.7; margin-bottom: 28px; }
-  .footer-socials { display: flex; gap: 12px; }
-  .social-btn {
-    width: 36px; height: 36px;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.08);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    text-decoration: none;
-    color: var(--gray);
-    transition: all 0.3s;
-    cursor: pointer;
-  }
-  .social-btn:hover { background: var(--red); border-color: var(--red); color: white; }
-  .footer-col-title {
-    font-family: 'Cinzel', serif;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 24px;
-    color: var(--white);
-    position: relative;
-    padding-bottom: 12px;
-  }
-  .footer-col-title::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0;
-    width: 24px; height: 1px;
-    background: var(--red);
-  }
-  .footer-links { list-style: none; }
-  .footer-links li { margin-bottom: 10px; }
-  .footer-links a {
-    font-size: 13px;
-    color: var(--gray);
-    text-decoration: none;
-    transition: color 0.3s;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .footer-links a::before { content: '›'; color: var(--red); font-size: 16px; }
-  .footer-links a:hover { color: var(--white); }
-  .footer-bottom {
-    border-top: 1px solid rgba(255,255,255,0.05);
-    padding: 24px 40px;
-    max-width: 1300px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-  .footer-copy { font-size: 12px; color: var(--gray); }
-  .footer-copy span { color: var(--red); }
-  .footer-badge {
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: var(--gray);
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .footer-badge::before { content: ''; width: 6px; height: 6px; background: var(--red); border-radius: 50%; animation: pulse 2s ease infinite; }
-  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-
-  /* ── BACK TO TOP ── */
-  .back-top {
-    position: fixed;
-    bottom: 32px;
-    right: 32px;
-    width: 44px;
-    height: 44px;
-    background: var(--red);
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    cursor: pointer;
-    z-index: 100;
-    opacity: 0;
-    transform: translateY(20px);
-    transition: all 0.3s;
-    border: none;
-    clip-path: polygon(0 12px, 12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
-  }
-  .back-top.visible { opacity: 1; transform: translateY(0); }
-  .back-top:hover { background: var(--red-dark); transform: translateY(-4px); }
-
-  /* ── ANIMATIONS ── */
-  .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 1024px) {
-    .hero-content { grid-template-columns: 1fr; }
-    .hero-right { display: none; }
-    .about-grid { grid-template-columns: 1fr; }
-    .about-visual { display: none; }
-    .why-grid { grid-template-columns: 1fr; }
-    .products-grid { grid-template-columns: repeat(2, 1fr); }
-    .product-card.featured { grid-column: span 2; aspect-ratio: 2/1; }
-    .process-steps { grid-template-columns: repeat(2, 1fr); gap: 40px; }
-    .process-steps::before { display: none; }
-    .industries-grid { grid-template-columns: repeat(2, 1fr); }
-    .contact-grid { grid-template-columns: 1fr; }
-    .footer-main { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 768px) {
-    .nav-links { display: none; }
-    .products-grid { grid-template-columns: 1fr; }
-    .product-card.featured { grid-column: span 1; aspect-ratio: 3/4; }
-    .why-cards { grid-template-columns: 1fr; }
-    .industries-grid { grid-template-columns: repeat(2, 1fr); }
-    .footer-main { grid-template-columns: 1fr; gap: 40px; }
-    .quality-inner { grid-template-columns: 1fr; }
-    .form-row { grid-template-columns: 1fr; }
-    .topbar-inner { gap: 16px; }
-    .hero-stats { gap: 20px; flex-wrap: wrap; }
-    .about-features { grid-template-columns: 1fr; }
-    .process-steps { grid-template-columns: 1fr; }
-  }
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .hero-content{grid-template-columns:1fr}.hero-right{display:none}
+  .about-grid{grid-template-columns:1fr}.about-visual{display:none}
+  .why-grid{grid-template-columns:1fr}
+  .products-grid{grid-template-columns:repeat(2,1fr)}
+  .product-card.featured{grid-column:span 2;aspect-ratio:2/1}
+  .process-steps{grid-template-columns:repeat(2,1fr);gap:40px}
+  .process-steps::before{display:none}
+  .industries-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-main{grid-template-columns:1fr 1fr}
+  .quality-inner{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none}.theme-toggle{display:none}.theme-fab{display:block}
+  .products-grid{grid-template-columns:1fr}
+  .product-card.featured{grid-column:span 1;aspect-ratio:3/4}
+  .why-cards{grid-template-columns:1fr}
+  .industries-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-main{grid-template-columns:1fr;gap:40px}
+  .form-row{grid-template-columns:1fr}
+  .topbar-inner{gap:10px;font-size:10px}
+  .hero-stats{gap:18px}
+  .about-features{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:1fr}
+  .back-top{bottom:88px}
+}
 </style>
 </head>
 <body>
@@ -1131,9 +376,9 @@
 <!-- TOP BAR -->
 <div class="topbar">
   <div class="topbar-inner">
-    <span><span>📞</span> <a href="tel:+917337339001">+91 733 733 9001</a></span>
-    <span><span>✉</span> <a href="mailto:dragongateminerals11@gmail.com">dragongateminerals11@gmail.com</a></span>
-    <span><span>📍</span> Nellore, Andhra Pradesh, India</span>
+    <span><span class="ti">📞</span><a href="tel:+917337339001">+91 733 733 9001</a></span>
+    <span><span class="ti">✉</span><a href="mailto:dragongateminerals11@gmail.com">dragongateminerals11@gmail.com</a></span>
+    <span><span class="ti">📍</span>Nellore, Andhra Pradesh, India</span>
   </div>
 </div>
 
@@ -1147,14 +392,21 @@
         <div class="sub">Minerals</div>
       </div>
     </a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#products">Products</a></li>
-      <li><a href="#why">Why Us</a></li>
-      <li><a href="#process">Process</a></li>
-      <li><a href="#industries">Industries</a></li>
-      <li><a href="#contact" class="nav-cta">Get Quote</a></li>
-    </ul>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#industries">Industries</a></li>
+        <li><a href="#contact" class="nav-cta">Get Quote</a></li>
+      </ul>
+      <button class="theme-toggle" id="tt1" aria-label="Toggle theme" title="Toggle light / dark mode">
+        <span class="tt-moon">🌙</span>
+        <span class="tt-sun">☀️</span>
+        <span class="tt-knob"></span>
+      </button>
+    </div>
   </div>
 </nav>
 
@@ -1162,51 +414,29 @@
 <section id="hero">
   <div class="hero-bg"></div>
   <div class="hero-grid"></div>
-  <div class="hero-decoration"></div>
+  <div class="hero-deco"></div>
   <div class="particles" id="particles"></div>
-
   <div class="hero-content">
     <div class="hero-left">
       <div class="hero-eyebrow">Premium Mineral Exporter · Andhra Pradesh, India</div>
-      <h1 class="hero-title">
-        <span class="accent">Dragon Gate</span><br>
-        <span>Minerals</span>
-      </h1>
+      <h1 class="hero-title"><span class="accent">Dragon Gate</span><br><span>Minerals</span></h1>
       <span class="hero-title-sub">QUARTZ · MICA · FELDSPAR</span>
       <div class="hero-divider"></div>
-      <p class="hero-desc">
-        Sourcing and supplying premium-grade industrial minerals from the mineral-rich belts of Andhra Pradesh. 
-        Trusted by manufacturers across India and globally for purity, consistency, and reliable delivery.
-      </p>
+      <p class="hero-desc">Sourcing and supplying premium-grade industrial minerals from the mineral-rich belts of Andhra Pradesh. Trusted by manufacturers across India and globally for purity, consistency, and reliable delivery.</p>
       <div class="hero-actions">
         <a href="#products" class="btn-primary">Explore Products</a>
         <a href="#contact" class="btn-outline">Request a Quote</a>
       </div>
       <div class="hero-stats">
-        <div class="stat-item">
-          <span class="stat-num">99.9%</span>
-          <div class="stat-label">Silica Purity</div>
-        </div>
-        <div class="stat-item">
-          <span class="stat-num">Pan India</span>
-          <div class="stat-label">Distribution</div>
-        </div>
-        <div class="stat-item">
-          <span class="stat-num">Export</span>
-          <div class="stat-label">Ready Supply</div>
-        </div>
-        <div class="stat-item">
-          <span class="stat-num">AP</span>
-          <div class="stat-label">Prime Mineral Belt</div>
-        </div>
+        <div><span class="stat-num">99.9%</span><div class="stat-label">Silica Purity</div></div>
+        <div><span class="stat-num">Pan India</span><div class="stat-label">Distribution</div></div>
+        <div><span class="stat-num">Export</span><div class="stat-label">Ready Supply</div></div>
+        <div><span class="stat-num">AP</span><div class="stat-label">Prime Mineral Belt</div></div>
       </div>
     </div>
-
     <div class="hero-right">
       <div class="crystal-showcase">
-        <div class="crystal-ring"></div>
-        <div class="crystal-ring"></div>
-        <div class="crystal-ring"></div>
+        <div class="crystal-ring"></div><div class="crystal-ring"></div><div class="crystal-ring"></div>
         <div class="crystal-center">
           <div class="crystal-icon">💎</div>
           <div class="crystal-center-text">Premium<br>Grade Minerals</div>
@@ -1219,22 +449,8 @@
 <!-- MARQUEE -->
 <div class="marquee-strip">
   <div class="marquee-inner">
-    <span class="marquee-item">Quartz Lumps</span>
-    <span class="marquee-item">Mica Flakes</span>
-    <span class="marquee-item">Quartz Powder</span>
-    <span class="marquee-item">Feldspar</span>
-    <span class="marquee-item">Silica Sand</span>
-    <span class="marquee-item">Mica Powder</span>
-    <span class="marquee-item">Granular Quartz</span>
-    <span class="marquee-item">Raw Minerals</span>
-    <span class="marquee-item">Quartz Lumps</span>
-    <span class="marquee-item">Mica Flakes</span>
-    <span class="marquee-item">Quartz Powder</span>
-    <span class="marquee-item">Feldspar</span>
-    <span class="marquee-item">Silica Sand</span>
-    <span class="marquee-item">Mica Powder</span>
-    <span class="marquee-item">Granular Quartz</span>
-    <span class="marquee-item">Raw Minerals</span>
+    <span class="marquee-item">Quartz Lumps</span><span class="marquee-item">Mica Flakes</span><span class="marquee-item">Quartz Powder</span><span class="marquee-item">Feldspar</span><span class="marquee-item">Silica Sand</span><span class="marquee-item">Mica Powder</span><span class="marquee-item">Granular Quartz</span><span class="marquee-item">Raw Minerals</span>
+    <span class="marquee-item">Quartz Lumps</span><span class="marquee-item">Mica Flakes</span><span class="marquee-item">Quartz Powder</span><span class="marquee-item">Feldspar</span><span class="marquee-item">Silica Sand</span><span class="marquee-item">Mica Powder</span><span class="marquee-item">Granular Quartz</span><span class="marquee-item">Raw Minerals</span>
   </div>
 </div>
 
@@ -1244,11 +460,8 @@
     <div class="about-grid">
       <div class="about-visual reveal">
         <div class="about-img-wrap">
-          <div class="about-img-bg">
-            <span style="position:relative;z-index:1;">⛏️</span>
-          </div>
-          <div class="about-accent"></div>
-          <div class="about-accent-2"></div>
+          <div class="about-img-bg"><span style="position:relative;z-index:1">⛏️</span></div>
+          <div class="about-accent"></div><div class="about-accent-2"></div>
         </div>
         <div class="about-badge">
           <span class="about-badge-num">AP</span>
@@ -1258,45 +471,13 @@
       <div class="about-text reveal">
         <div class="section-label">About Dragon Gate Minerals</div>
         <h2 class="section-title">India's Trusted Source for <span style="color:var(--red)">Premium Quartz & Mica</span></h2>
-        <p class="section-desc" style="max-width:100%;margin-bottom:20px;">
-          Dragon Gate Minerals is a leading mineral supplier and exporter headquartered in Nellore, Andhra Pradesh — 
-          one of India's richest mineral-bearing states. We specialize in sourcing, processing, and supplying 
-          high-purity quartz, mica, feldspar, and allied industrial minerals.
-        </p>
-        <p style="font-size:14px;line-height:1.8;color:rgba(255,255,255,0.5);margin-bottom:32px;">
-          Serving industries from ceramics and glass to electronics and cosmetics, we deliver consistent quality 
-          with transparent sourcing practices. Our deep regional expertise and direct mine access ensure 
-          competitive pricing and reliable supply chains for our global clientele.
-        </p>
+        <p class="section-desc" style="max-width:100%;margin-bottom:20px;">Dragon Gate Minerals is a leading mineral supplier and exporter headquartered in Nellore, Andhra Pradesh — one of India's richest mineral-bearing states. We specialize in sourcing, processing, and supplying high-purity quartz, mica, feldspar, and allied industrial minerals.</p>
+        <p style="font-size:14px;line-height:1.8;color:var(--text-muted);margin-bottom:32px;transition:color .4s">Serving industries from ceramics and glass to electronics and cosmetics, we deliver consistent quality with transparent sourcing practices. Our deep regional expertise and direct mine access ensure competitive pricing and reliable supply chains for our global clientele.</p>
         <div class="about-features">
-          <div class="about-feature">
-            <div class="about-feature-icon">🌍</div>
-            <div>
-              <div class="about-feature-title">Export Ready</div>
-              <div class="about-feature-text">Compliant packaging and documentation for international shipments</div>
-            </div>
-          </div>
-          <div class="about-feature">
-            <div class="about-feature-icon">🔬</div>
-            <div>
-              <div class="about-feature-title">Quality Tested</div>
-              <div class="about-feature-text">Each batch tested for purity, mesh size, and moisture content</div>
-            </div>
-          </div>
-          <div class="about-feature">
-            <div class="about-feature-icon">⚡</div>
-            <div>
-              <div class="about-feature-title">Fast Delivery</div>
-              <div class="about-feature-text">Pan-India logistics with port access via Chennai & Krishnapatnam</div>
-            </div>
-          </div>
-          <div class="about-feature">
-            <div class="about-feature-icon">🤝</div>
-            <div>
-              <div class="about-feature-title">Custom Orders</div>
-              <div class="about-feature-text">Mesh size, purity & packaging customized per specification</div>
-            </div>
-          </div>
+          <div class="about-feature"><div class="about-feature-icon">🌍</div><div><div class="about-feature-title">Export Ready</div><div class="about-feature-text">Compliant packaging and documentation for international shipments</div></div></div>
+          <div class="about-feature"><div class="about-feature-icon">🔬</div><div><div class="about-feature-title">Quality Tested</div><div class="about-feature-text">Each batch tested for purity, mesh size, and moisture content</div></div></div>
+          <div class="about-feature"><div class="about-feature-icon">⚡</div><div><div class="about-feature-title">Fast Delivery</div><div class="about-feature-text">Pan-India logistics with port access via Chennai & Krishnapatnam</div></div></div>
+          <div class="about-feature"><div class="about-feature-icon">🤝</div><div><div class="about-feature-title">Custom Orders</div><div class="about-feature-text">Mesh size, purity & packaging customized per specification</div></div></div>
         </div>
       </div>
     </div>
@@ -1311,134 +492,37 @@
         <div class="section-label reveal">Our Products</div>
         <h2 class="section-title reveal">Premium Industrial <span style="color:var(--red)">Minerals</span></h2>
       </div>
-      <p class="section-desc reveal" style="text-align:right;">All products available in bulk quantities with customized grades and packaging</p>
+      <p class="section-desc reveal" style="text-align:right">All products available in bulk quantities with customized grades and packaging</p>
     </div>
     <div class="products-grid">
-      <div class="product-card featured reveal">
-        <div class="product-card-bg"></div>
-        <div class="product-card-glow"></div>
-        <div class="product-card-icon">💎</div>
-        <div class="product-card-content">
-          <div class="product-tag">Best Seller · High Purity</div>
-          <div class="product-name">Quartz Lumps & Powder</div>
-          <div class="product-desc">Premium-grade quartz with SiO₂ purity up to 99.9%. Available as raw lumps, granules, or finely ground powder. Ideal for glass, ceramics, semiconductors, and construction industries. Custom mesh sizes from 40 to 400 mesh available.</div>
-        </div>
-        <div class="product-card-border"></div>
-      </div>
-
-      <div class="product-card reveal">
-        <div class="product-card-bg"></div>
-        <div class="product-card-glow"></div>
-        <div class="product-card-icon">🪨</div>
-        <div class="product-card-content">
-          <div class="product-tag">Industrial Grade</div>
-          <div class="product-name">Mica Flakes & Powder</div>
-          <div class="product-desc">Muscovite & phlogopite mica in flake, scrap and powder forms. Excellent heat resistance and dielectric strength for electrical & cosmetic industries.</div>
-        </div>
-        <div class="product-card-border"></div>
-      </div>
-
-      <div class="product-card reveal">
-        <div class="product-card-bg"></div>
-        <div class="product-card-glow"></div>
-        <div class="product-card-icon">⚗️</div>
-        <div class="product-card-content">
-          <div class="product-tag">Export Quality</div>
-          <div class="product-name">Feldspar</div>
-          <div class="product-desc">High-quality potash and soda feldspar for ceramic, glass, and tile manufacturing. Consistent chemical composition with low iron content.</div>
-        </div>
-        <div class="product-card-border"></div>
-      </div>
-
-      <div class="product-card reveal">
-        <div class="product-card-bg"></div>
-        <div class="product-card-glow"></div>
-        <div class="product-card-icon">🏖️</div>
-        <div class="product-card-content">
-          <div class="product-tag">Water Treatment</div>
-          <div class="product-name">Silica Sand</div>
-          <div class="product-desc">Washed and graded silica sand for water filtration, glass production, foundry applications, and construction use. Available in multiple grain sizes.</div>
-        </div>
-        <div class="product-card-border"></div>
-      </div>
-
-      <div class="product-card reveal">
-        <div class="product-card-bg"></div>
-        <div class="product-card-glow"></div>
-        <div class="product-card-icon">🧱</div>
-        <div class="product-card-content">
-          <div class="product-tag">Construction</div>
-          <div class="product-name">Quartz Granules</div>
-          <div class="product-desc">Processed quartz granules for abrasive, filtration, and surface coating applications. Uniform particle distribution with high hardness rating.</div>
-        </div>
-        <div class="product-card-border"></div>
-      </div>
-
-      <div class="product-card reveal">
-        <div class="product-card-bg"></div>
-        <div class="product-card-glow"></div>
-        <div class="product-card-icon">✨</div>
-        <div class="product-card-content">
-          <div class="product-tag">Cosmetics & Paint</div>
-          <div class="product-name">Mica Scrap & Sheet</div>
-          <div class="product-desc">Natural mica in scrap and sheet forms for use in cosmetics, paint pigments, insulation, and specialty electrical applications.</div>
-        </div>
-        <div class="product-card-border"></div>
-      </div>
+      <div class="product-card featured reveal"><div class="pc-bg"></div><div class="pc-glow"></div><div class="pc-icon">💎</div><div class="pc-content"><div class="pc-tag">Best Seller · High Purity</div><div class="pc-name">Quartz Lumps & Powder</div><div class="pc-desc">Premium-grade quartz with SiO₂ purity up to 99.9%. Available as raw lumps, granules, or finely ground powder. Ideal for glass, ceramics, semiconductors, and construction industries. Custom mesh sizes from 40 to 400 mesh available.</div></div><div class="pc-border"></div></div>
+      <div class="product-card reveal"><div class="pc-bg"></div><div class="pc-glow"></div><div class="pc-icon">🪨</div><div class="pc-content"><div class="pc-tag">Industrial Grade</div><div class="pc-name">Mica Flakes & Powder</div><div class="pc-desc">Muscovite & phlogopite mica in flake, scrap and powder forms. Excellent heat resistance and dielectric strength for electrical & cosmetic industries.</div></div><div class="pc-border"></div></div>
+      <div class="product-card reveal"><div class="pc-bg"></div><div class="pc-glow"></div><div class="pc-icon">⚗️</div><div class="pc-content"><div class="pc-tag">Export Quality</div><div class="pc-name">Feldspar</div><div class="pc-desc">High-quality potash and soda feldspar for ceramic, glass, and tile manufacturing. Consistent chemical composition with low iron content.</div></div><div class="pc-border"></div></div>
+      <div class="product-card reveal"><div class="pc-bg"></div><div class="pc-glow"></div><div class="pc-icon">🏖️</div><div class="pc-content"><div class="pc-tag">Water Treatment</div><div class="pc-name">Silica Sand</div><div class="pc-desc">Washed and graded silica sand for water filtration, glass production, foundry applications, and construction use. Available in multiple grain sizes.</div></div><div class="pc-border"></div></div>
+      <div class="product-card reveal"><div class="pc-bg"></div><div class="pc-glow"></div><div class="pc-icon">🧱</div><div class="pc-content"><div class="pc-tag">Construction</div><div class="pc-name">Quartz Granules</div><div class="pc-desc">Processed quartz granules for abrasive, filtration, and surface coating applications. Uniform particle distribution with high hardness rating.</div></div><div class="pc-border"></div></div>
+      <div class="product-card reveal"><div class="pc-bg"></div><div class="pc-glow"></div><div class="pc-icon">✨</div><div class="pc-content"><div class="pc-tag">Cosmetics & Paint</div><div class="pc-name">Mica Scrap & Sheet</div><div class="pc-desc">Natural mica in scrap and sheet forms for use in cosmetics, paint pigments, insulation, and specialty electrical applications.</div></div><div class="pc-border"></div></div>
     </div>
   </div>
 </section>
 
-<!-- WHY CHOOSE US -->
+<!-- WHY -->
 <section id="why">
   <div class="container">
     <div class="section-label reveal">Why Dragon Gate Minerals</div>
     <h2 class="section-title reveal">What Sets Us <span style="color:var(--red)">Apart</span></h2>
     <div class="why-grid">
       <div class="why-cards reveal">
-        <div class="why-card">
-          <div class="why-card-num">01</div>
-          <div class="why-card-icon">🎯</div>
-          <div class="why-card-title">Direct Mine Access</div>
-          <div class="why-card-text">We source directly from mineral-rich mines in Andhra Pradesh, cutting out middlemen for better pricing and supply consistency.</div>
-        </div>
-        <div class="why-card">
-          <div class="why-card-num">02</div>
-          <div class="why-card-icon">🔬</div>
-          <div class="why-card-title">Strict Quality Control</div>
-          <div class="why-card-text">Every batch undergoes rigorous testing for purity, particle size, moisture content, and chemical composition before dispatch.</div>
-        </div>
-        <div class="why-card">
-          <div class="why-card-num">03</div>
-          <div class="why-card-icon">📦</div>
-          <div class="why-card-title">Custom Specifications</div>
-          <div class="why-card-text">We customize mesh sizes, purity levels, and packaging formats to precisely match your industrial requirements.</div>
-        </div>
-        <div class="why-card">
-          <div class="why-card-num">04</div>
-          <div class="why-card-icon">🚢</div>
-          <div class="why-card-title">Seamless Logistics</div>
-          <div class="why-card-text">Strategic location near Krishnapatnam and Chennai ports ensures fast and cost-effective domestic and international shipping.</div>
-        </div>
+        <div class="why-card"><div class="why-card-num">01</div><div class="why-card-icon">🎯</div><div class="why-card-title">Direct Mine Access</div><div class="why-card-text">We source directly from mineral-rich mines in Andhra Pradesh, cutting out middlemen for better pricing and supply consistency.</div></div>
+        <div class="why-card"><div class="why-card-num">02</div><div class="why-card-icon">🔬</div><div class="why-card-title">Strict Quality Control</div><div class="why-card-text">Every batch undergoes rigorous testing for purity, particle size, moisture content, and chemical composition before dispatch.</div></div>
+        <div class="why-card"><div class="why-card-num">03</div><div class="why-card-icon">📦</div><div class="why-card-title">Custom Specifications</div><div class="why-card-text">We customize mesh sizes, purity levels, and packaging formats to precisely match your industrial requirements.</div></div>
+        <div class="why-card"><div class="why-card-num">04</div><div class="why-card-icon">🚢</div><div class="why-card-title">Seamless Logistics</div><div class="why-card-text">Strategic location near Krishnapatnam and Chennai ports ensures fast and cost-effective domestic and international shipping.</div></div>
       </div>
       <div class="why-visual reveal">
         <div class="why-numbers">
-          <div class="why-num-item">
-            <div class="why-num">99.9%</div>
-            <div class="why-num-label"><strong>Maximum Silica Purity</strong>Achieved in our premium quartz grades — among the highest in the industry</div>
-          </div>
-          <div class="why-num-item">
-            <div class="why-num">AP</div>
-            <div class="why-num-label"><strong>Andhra Pradesh — #1 Mica State</strong>Home to 41% of India's total mica reserves, we operate at the source</div>
-          </div>
-          <div class="why-num-item">
-            <div class="why-num">10+</div>
-            <div class="why-num-label"><strong>Industries Served</strong>Glass, ceramics, electronics, cosmetics, construction, paints & more</div>
-          </div>
-          <div class="why-num-item">
-            <div class="why-num">24h</div>
-            <div class="why-num-label"><strong>Quote Turnaround</strong>Fast response on all enquiries with detailed technical datasheets</div>
-          </div>
+          <div class="why-num-item"><div class="why-num">99.9%</div><div class="why-num-label"><strong>Maximum Silica Purity</strong>Achieved in our premium quartz grades — among the highest in the industry</div></div>
+          <div class="why-num-item"><div class="why-num">AP</div><div class="why-num-label"><strong>Andhra Pradesh — #1 Mica State</strong>Home to 41% of India's total mica reserves, we operate at the source</div></div>
+          <div class="why-num-item"><div class="why-num">10+</div><div class="why-num-label"><strong>Industries Served</strong>Glass, ceramics, electronics, cosmetics, construction, paints & more</div></div>
+          <div class="why-num-item"><div class="why-num">24h</div><div class="why-num-label"><strong>Quote Turnaround</strong>Fast response on all enquiries with detailed technical datasheets</div></div>
         </div>
       </div>
     </div>
@@ -1448,35 +532,15 @@
 <!-- PROCESS -->
 <section id="process">
   <div class="container">
-    <div style="text-align:center;margin-bottom:16px;">
-      <div class="section-label reveal" style="justify-content:center;">Our Process</div>
-      <h2 class="section-title reveal" style="text-align:center;">From Mine to <span style="color:var(--red)">Your Doorstep</span></h2>
+    <div style="text-align:center;margin-bottom:16px">
+      <div class="section-label reveal" style="justify-content:center">Our Process</div>
+      <h2 class="section-title reveal" style="text-align:center">From Mine to <span style="color:var(--red)">Your Doorstep</span></h2>
     </div>
     <div class="process-steps">
-      <div class="process-step reveal">
-        <div class="step-num">01</div>
-        <div class="step-icon">⛏️</div>
-        <div class="step-title">Sourcing & Mining</div>
-        <div class="step-text">Raw minerals sourced directly from certified mines across Andhra Pradesh's mineral belt with responsible extraction practices.</div>
-      </div>
-      <div class="process-step reveal">
-        <div class="step-num">02</div>
-        <div class="step-icon">🏭</div>
-        <div class="step-title">Processing & Grading</div>
-        <div class="step-text">State-of-the-art crushing, grinding, and classification equipment to achieve precise particle sizes and purities per spec.</div>
-      </div>
-      <div class="process-step reveal">
-        <div class="step-num">03</div>
-        <div class="step-icon">🔬</div>
-        <div class="step-title">Quality Testing</div>
-        <div class="step-text">Rigorous lab testing for chemical composition, mesh analysis, moisture, and whiteness before any batch is approved.</div>
-      </div>
-      <div class="process-step reveal">
-        <div class="step-num">04</div>
-        <div class="step-icon">🚛</div>
-        <div class="step-title">Packing & Dispatch</div>
-        <div class="step-text">Bulk bags, jumbo bags, or custom packaging with full labeling. Shipped via road, rail, or sea as per requirement.</div>
-      </div>
+      <div class="process-step reveal"><div class="step-num">01</div><div class="step-icon">⛏️</div><div class="step-title">Sourcing & Mining</div><div class="step-text">Raw minerals sourced directly from certified mines across Andhra Pradesh's mineral belt with responsible extraction practices.</div></div>
+      <div class="process-step reveal"><div class="step-num">02</div><div class="step-icon">🏭</div><div class="step-title">Processing & Grading</div><div class="step-text">State-of-the-art crushing, grinding, and classification equipment to achieve precise particle sizes and purities per spec.</div></div>
+      <div class="process-step reveal"><div class="step-num">03</div><div class="step-icon">🔬</div><div class="step-title">Quality Testing</div><div class="step-text">Rigorous lab testing for chemical composition, mesh analysis, moisture, and whiteness before any batch is approved.</div></div>
+      <div class="process-step reveal"><div class="step-num">04</div><div class="step-icon">🚛</div><div class="step-title">Packing & Dispatch</div><div class="step-text">Bulk bags, jumbo bags, or custom packaging with full labeling. Shipped via road, rail, or sea as per requirement.</div></div>
     </div>
   </div>
 </section>
@@ -1484,52 +548,20 @@
 <!-- INDUSTRIES -->
 <section id="industries">
   <div class="container">
-    <div style="text-align:center;">
-      <div class="section-label reveal" style="justify-content:center;">Industries We Serve</div>
-      <h2 class="section-title reveal" style="text-align:center;margin-bottom:8px;">Powering <span style="color:var(--red)">Multiple Sectors</span></h2>
-      <p class="section-desc reveal" style="text-align:center;margin:0 auto 0;">Our minerals are essential ingredients across a broad spectrum of industries</p>
+    <div style="text-align:center">
+      <div class="section-label reveal" style="justify-content:center">Industries We Serve</div>
+      <h2 class="section-title reveal" style="text-align:center;margin-bottom:8px">Powering <span style="color:var(--red)">Multiple Sectors</span></h2>
+      <p class="section-desc reveal" style="text-align:center;margin:0 auto">Our minerals are essential ingredients across a broad spectrum of industries</p>
     </div>
     <div class="industries-grid">
-      <div class="industry-card reveal">
-        <div class="industry-icon">🔮</div>
-        <div class="industry-name">Glass & Optics</div>
-        <div class="industry-desc">High-purity silica for flat glass, fibre optics, and specialty glass manufacturing</div>
-      </div>
-      <div class="industry-card reveal">
-        <div class="industry-icon">🏺</div>
-        <div class="industry-name">Ceramics & Tiles</div>
-        <div class="industry-desc">Quartz and feldspar for ceramic body formulations and tile production</div>
-      </div>
-      <div class="industry-card reveal">
-        <div class="industry-icon">💻</div>
-        <div class="industry-name">Electronics</div>
-        <div class="industry-desc">Ultra-pure quartz and mica for semiconductors, PCBs, and capacitors</div>
-      </div>
-      <div class="industry-card reveal">
-        <div class="industry-icon">💄</div>
-        <div class="industry-name">Cosmetics</div>
-        <div class="industry-desc">Natural mica powder as pearlescent pigment in makeup and skincare</div>
-      </div>
-      <div class="industry-card reveal">
-        <div class="industry-icon">🏗️</div>
-        <div class="industry-name">Construction</div>
-        <div class="industry-desc">Silica sand and quartz for concrete, mortars, and surface treatments</div>
-      </div>
-      <div class="industry-card reveal">
-        <div class="industry-icon">🎨</div>
-        <div class="industry-name">Paints & Coatings</div>
-        <div class="industry-desc">Mica and silica as fillers and extenders for paints, primers, and coatings</div>
-      </div>
-      <div class="industry-card reveal">
-        <div class="industry-icon">💧</div>
-        <div class="industry-name">Water Treatment</div>
-        <div class="industry-desc">Graded silica sand as filtration media for water purification plants</div>
-      </div>
-      <div class="industry-card reveal">
-        <div class="industry-icon">⚡</div>
-        <div class="industry-name">Electrical Insulation</div>
-        <div class="industry-desc">Sheet and block mica for high-voltage insulation and heat-resistant components</div>
-      </div>
+      <div class="industry-card reveal"><div class="industry-icon">🔮</div><div class="industry-name">Glass & Optics</div><div class="industry-desc">High-purity silica for flat glass, fibre optics, and specialty glass manufacturing</div></div>
+      <div class="industry-card reveal"><div class="industry-icon">🏺</div><div class="industry-name">Ceramics & Tiles</div><div class="industry-desc">Quartz and feldspar for ceramic body formulations and tile production</div></div>
+      <div class="industry-card reveal"><div class="industry-icon">💻</div><div class="industry-name">Electronics</div><div class="industry-desc">Ultra-pure quartz and mica for semiconductors, PCBs, and capacitors</div></div>
+      <div class="industry-card reveal"><div class="industry-icon">💄</div><div class="industry-name">Cosmetics</div><div class="industry-desc">Natural mica powder as pearlescent pigment in makeup and skincare</div></div>
+      <div class="industry-card reveal"><div class="industry-icon">🏗️</div><div class="industry-name">Construction</div><div class="industry-desc">Silica sand and quartz for concrete, mortars, and surface treatments</div></div>
+      <div class="industry-card reveal"><div class="industry-icon">🎨</div><div class="industry-name">Paints & Coatings</div><div class="industry-desc">Mica and silica as fillers and extenders for paints, primers, and coatings</div></div>
+      <div class="industry-card reveal"><div class="industry-icon">💧</div><div class="industry-name">Water Treatment</div><div class="industry-desc">Graded silica sand as filtration media for water purification plants</div></div>
+      <div class="industry-card reveal"><div class="industry-icon">⚡</div><div class="industry-name">Electrical Insulation</div><div class="industry-desc">Sheet and block mica for high-voltage insulation and heat-resistant components</div></div>
     </div>
   </div>
 </section>
@@ -1557,95 +589,35 @@
     <h2 class="section-title reveal">Request a Quote or <span style="color:var(--red)">Enquiry</span></h2>
     <div class="contact-grid">
       <div class="contact-info reveal">
-        <div class="contact-item">
-          <div class="contact-icon-wrap">📞</div>
-          <div>
-            <div class="contact-item-label">Phone</div>
-            <div class="contact-item-value"><a href="tel:+917337339001">+91 733 733 9001</a></div>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon-wrap">✉️</div>
-          <div>
-            <div class="contact-item-label">Email</div>
-            <div class="contact-item-value"><a href="mailto:dragongateminerals11@gmail.com">dragongateminerals11@gmail.com</a></div>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon-wrap">🌐</div>
-          <div>
-            <div class="contact-item-label">Website</div>
-            <div class="contact-item-value"><a href="http://www.dragongateminerals.com" target="_blank">www.dragongateminerals.com</a></div>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-icon-wrap">📍</div>
-          <div>
-            <div class="contact-item-label">Address</div>
-            <div class="contact-item-value"># 24-2, Flat No 103, Orchid Apartments,<br>Saraswathi Nagar, Nellore,<br>Andhra Pradesh, India – 524004</div>
-          </div>
-        </div>
-        <!-- Map placeholder -->
-        <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);padding:40px;text-align:center;margin-top:10px;">
-          <div style="font-size:40px;margin-bottom:12px;">🗺️</div>
-          <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gray);">Nellore, Andhra Pradesh</div>
-          <div style="font-size:11px;color:rgba(255,255,255,0.3);margin-top:8px;">Near Krishnapatnam Port</div>
+        <div class="contact-item"><div class="contact-icon-wrap">📞</div><div><div class="contact-item-label">Phone</div><div class="contact-item-value"><a href="tel:+917337339001">+91 733 733 9001</a></div></div></div>
+        <div class="contact-item"><div class="contact-icon-wrap">✉️</div><div><div class="contact-item-label">Email</div><div class="contact-item-value"><a href="mailto:dragongateminerals11@gmail.com">dragongateminerals11@gmail.com</a></div></div></div>
+        <div class="contact-item"><div class="contact-icon-wrap">🌐</div><div><div class="contact-item-label">Website</div><div class="contact-item-value"><a href="http://www.dragongateminerals.com" target="_blank">www.dragongateminerals.com</a></div></div></div>
+        <div class="contact-item"><div class="contact-icon-wrap">📍</div><div><div class="contact-item-label">Address</div><div class="contact-item-value"># 24-2, Flat No 103, Orchid Apartments,<br>Saraswathi Nagar, Nellore,<br>Andhra Pradesh, India – 524004</div></div></div>
+        <div class="map-ph">
+          <div style="font-size:40px;margin-bottom:12px">🗺️</div>
+          <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gray)">Nellore, Andhra Pradesh</div>
+          <div style="font-size:11px;color:var(--map-sub);margin-top:8px;transition:color .4s">Near Krishnapatnam Port</div>
         </div>
       </div>
-
       <div class="contact-form reveal">
         <div class="form-row">
-          <div class="form-group">
-            <label>Your Name</label>
-            <input type="text" placeholder="Full Name">
-          </div>
-          <div class="form-group">
-            <label>Company Name</label>
-            <input type="text" placeholder="Company / Organisation">
-          </div>
+          <div class="form-group"><label>Your Name</label><input type="text" placeholder="Full Name"></div>
+          <div class="form-group"><label>Company Name</label><input type="text" placeholder="Company / Organisation"></div>
         </div>
         <div class="form-row">
-          <div class="form-group">
-            <label>Email Address</label>
-            <input type="email" placeholder="you@company.com">
-          </div>
-          <div class="form-group">
-            <label>Phone Number</label>
-            <input type="tel" placeholder="+91 XXXXX XXXXX">
-          </div>
+          <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@company.com"></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
         </div>
         <div class="form-group">
           <label>Product of Interest</label>
-          <select>
-            <option value="">Select a Product</option>
-            <option>Quartz Lumps</option>
-            <option>Quartz Powder</option>
-            <option>Quartz Granules</option>
-            <option>Silica Sand</option>
-            <option>Mica Flakes</option>
-            <option>Mica Powder</option>
-            <option>Mica Sheet / Scrap</option>
-            <option>Feldspar</option>
-            <option>Multiple Products</option>
-          </select>
+          <select><option value="">Select a Product</option><option>Quartz Lumps</option><option>Quartz Powder</option><option>Quartz Granules</option><option>Silica Sand</option><option>Mica Flakes</option><option>Mica Powder</option><option>Mica Sheet / Scrap</option><option>Feldspar</option><option>Multiple Products</option></select>
         </div>
         <div class="form-row">
-          <div class="form-group">
-            <label>Required Quantity (MT)</label>
-            <input type="text" placeholder="e.g. 50 MT / Month">
-          </div>
-          <div class="form-group">
-            <label>Destination</label>
-            <input type="text" placeholder="City / Country">
-          </div>
+          <div class="form-group"><label>Required Quantity (MT)</label><input type="text" placeholder="e.g. 50 MT / Month"></div>
+          <div class="form-group"><label>Destination</label><input type="text" placeholder="City / Country"></div>
         </div>
-        <div class="form-group">
-          <label>Message / Specifications</label>
-          <textarea placeholder="Please describe your requirements, mesh size, purity grade, packaging preferences, or any other specifications..."></textarea>
-        </div>
-        <button class="btn-primary" style="width:100%;font-size:13px;" onclick="alert('Thank you! We will contact you within 24 hours.')">
-          Send Enquiry →
-        </button>
+        <div class="form-group"><label>Message / Specifications</label><textarea placeholder="Please describe your requirements, mesh size, purity grade, packaging preferences, or any other specifications..."></textarea></div>
+        <button class="btn-primary" style="width:100%;font-size:13px" onclick="alert('Thank you! We will contact you within 24 hours.')">Send Enquiry →</button>
       </div>
     </div>
   </div>
@@ -1657,111 +629,101 @@
     <div>
       <div class="footer-brand-logo">
         <div class="footer-brand-icon">🐉</div>
-        <div>
-          <div class="footer-brand-name">Dragon Gate</div>
-          <div class="footer-brand-sub">Minerals</div>
-        </div>
+        <div><div class="footer-brand-name">Dragon Gate</div><div class="footer-brand-sub">Minerals</div></div>
       </div>
       <p class="footer-tagline">Premium industrial mineral supplier from Andhra Pradesh, India. Quartz, Mica, Feldspar & Silica — sourced, processed and delivered with precision.</p>
       <div class="footer-socials">
-        <div class="social-btn" title="WhatsApp">💬</div>
-        <div class="social-btn" title="LinkedIn">in</div>
-        <div class="social-btn" title="Email">✉</div>
+        <div class="social-btn">💬</div><div class="social-btn">in</div><div class="social-btn">✉</div>
       </div>
     </div>
     <div>
       <div class="footer-col-title">Products</div>
       <ul class="footer-links">
-        <li><a href="#products">Quartz Lumps</a></li>
-        <li><a href="#products">Quartz Powder</a></li>
-        <li><a href="#products">Silica Sand</a></li>
-        <li><a href="#products">Mica Flakes</a></li>
-        <li><a href="#products">Mica Powder</a></li>
-        <li><a href="#products">Feldspar</a></li>
+        <li><a href="#products">Quartz Lumps</a></li><li><a href="#products">Quartz Powder</a></li>
+        <li><a href="#products">Silica Sand</a></li><li><a href="#products">Mica Flakes</a></li>
+        <li><a href="#products">Mica Powder</a></li><li><a href="#products">Feldspar</a></li>
       </ul>
     </div>
     <div>
       <div class="footer-col-title">Company</div>
       <ul class="footer-links">
-        <li><a href="#about">About Us</a></li>
-        <li><a href="#why">Why Choose Us</a></li>
-        <li><a href="#process">Our Process</a></li>
-        <li><a href="#industries">Industries</a></li>
+        <li><a href="#about">About Us</a></li><li><a href="#why">Why Choose Us</a></li>
+        <li><a href="#process">Our Process</a></li><li><a href="#industries">Industries</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
     <div>
       <div class="footer-col-title">Contact</div>
-      <ul class="footer-links" style="list-style:none;">
-        <li style="font-size:13px;color:var(--gray);margin-bottom:12px;padding-left:0;">📞 <a href="tel:+917337339001" style="color:var(--gray);text-decoration:none;">+91 733 733 9001</a></li>
-        <li style="font-size:13px;color:var(--gray);margin-bottom:12px;padding-left:0;">✉ <a href="mailto:dragongateminerals11@gmail.com" style="color:var(--gray);text-decoration:none;font-size:11px;">dragongateminerals11@gmail.com</a></li>
-        <li style="font-size:13px;color:var(--gray);margin-bottom:12px;padding-left:0;">🌐 <a href="http://www.dragongateminerals.com" style="color:var(--gray);text-decoration:none;">dragongateminerals.com</a></li>
-        <li style="font-size:12px;color:var(--gray);line-height:1.6;">📍 Saraswathi Nagar, Nellore,<br>Andhra Pradesh – 524004</li>
+      <ul class="footer-links" style="list-style:none">
+        <li style="font-size:13px;color:var(--gray);margin-bottom:12px">📞 <a href="tel:+917337339001" style="color:var(--gray);text-decoration:none">+91 733 733 9001</a></li>
+        <li style="font-size:11px;color:var(--gray);margin-bottom:12px">✉ <a href="mailto:dragongateminerals11@gmail.com" style="color:var(--gray);text-decoration:none">dragongateminerals11@gmail.com</a></li>
+        <li style="font-size:13px;color:var(--gray);margin-bottom:12px">🌐 <a href="http://www.dragongateminerals.com" style="color:var(--gray);text-decoration:none">dragongateminerals.com</a></li>
+        <li style="font-size:12px;color:var(--gray);line-height:1.6">📍 Saraswathi Nagar, Nellore,<br>Andhra Pradesh – 524004</li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom">
-    <div class="footer-copy">© 2025 <span>Dragon Gate Minerals</span>. All Rights Reserved. Nellore, India.</div>
+    <div class="footer-copy">© 2025 <span>Dragon Gate Minerals</span>. All Rights Reserved.</div>
     <div class="footer-badge">Export Ready Supplier</div>
   </div>
 </footer>
 
-<!-- BACK TO TOP -->
 <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
+<!-- Mobile FAB theme toggle -->
+<div class="theme-fab">
+  <button class="theme-toggle" id="tt2" aria-label="Toggle theme" style="width:56px;height:30px">
+    <span class="tt-moon">🌙</span>
+    <span class="tt-sun">☀️</span>
+    <span class="tt-knob"></span>
+  </button>
+</div>
+
 <script>
-  // Navbar scroll
-  const navbar = document.getElementById('navbar');
-  const backTop = document.getElementById('backTop');
-  // Offset for topbar height
-  const topbarH = document.querySelector('.topbar').offsetHeight;
-  navbar.style.top = topbarH + 'px';
+/* ── THEME ── */
+const html = document.documentElement;
+function setTheme(t){html.setAttribute('data-theme',t);localStorage.setItem('dgm-theme',t)}
+const saved=localStorage.getItem('dgm-theme');
+if(saved)setTheme(saved);
+else if(window.matchMedia('(prefers-color-scheme:light)').matches)setTheme('light');
 
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 80) {
-      navbar.classList.add('scrolled');
-      navbar.style.top = '0';
-    } else {
-      navbar.classList.remove('scrolled');
-      navbar.style.top = topbarH + 'px';
-    }
-    backTop.classList.toggle('visible', window.scrollY > 400);
-  });
+document.querySelectorAll('.theme-toggle').forEach(btn=>{
+  btn.addEventListener('click',()=>setTheme(html.dataset.theme==='dark'?'light':'dark'));
+});
 
-  // Reveal on scroll
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => entry.target.classList.add('visible'), i * 80);
-      }
-    });
-  }, { threshold: 0.1 });
-  reveals.forEach(el => observer.observe(el));
+/* ── NAVBAR ── */
+const nav=document.getElementById('navbar'),bt=document.getElementById('backTop');
+const tbH=document.querySelector('.topbar').offsetHeight;
+nav.style.top=tbH+'px';
+window.addEventListener('scroll',()=>{
+  if(window.scrollY>80){nav.classList.add('scrolled');nav.style.top='0'}
+  else{nav.classList.remove('scrolled');nav.style.top=tbH+'px'}
+  bt.classList.toggle('visible',window.scrollY>400);
+});
 
-  // Particles
-  const container = document.getElementById('particles');
-  for (let i = 0; i < 20; i++) {
-    const p = document.createElement('div');
-    p.className = 'particle';
-    p.style.left = Math.random() * 100 + '%';
-    p.style.animationDuration = (8 + Math.random() * 12) + 's';
-    p.style.animationDelay = (Math.random() * 10) + 's';
-    p.style.width = p.style.height = (1 + Math.random() * 3) + 'px';
-    p.style.background = Math.random() > 0.5 ? 'var(--gold)' : 'var(--red)';
-    container.appendChild(p);
-  }
+/* ── REVEAL ── */
+new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*70)});
+},{threshold:.1}).observe||(()=>{});
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*70)});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-  // Active nav links on scroll
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-links a');
-  window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 200) current = s.id; });
-    navLinks.forEach(a => {
-      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold)' : '';
-    });
-  });
+/* ── PARTICLES ── */
+const pc=document.getElementById('particles');
+for(let i=0;i<20;i++){
+  const p=document.createElement('div');p.className='particle';
+  p.style.cssText=`left:${Math.random()*100}%;width:${1+Math.random()*3}px;height:${1+Math.random()*3}px;background:${Math.random()>.5?'var(--gold)':'var(--red)'};animation-duration:${8+Math.random()*12}s;animation-delay:${Math.random()*10}s`;
+  pc.appendChild(p);
+}
+
+/* ── ACTIVE NAV ── */
+const secs=document.querySelectorAll('section[id]'),nls=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let c='';secs.forEach(s=>{if(window.scrollY>=s.offsetTop-200)c=s.id});
+  nls.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+c?'var(--gold)':''});
+});
 </script>
 </body>
 </html>
